@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定时任务管理 - IOTOR 宜欧特</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 90px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #f0f4ff;
+            color: #667eea;
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 20px;
+            background: #ddd;
+            margin: 0 5px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name-role {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .user-role {
+            color: #666;
+            font-size: 12px;
+            background: #f0f4ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ========== 头部 ========== */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .header p { color: #6b7280; font-size: 15px; line-height: 1.6; }
+
+        /* ========== 信息框 ========== */
+        .info-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left: 5px solid #f59e0b;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+        }
+        .info-title {
+            font-weight: 800;
+            color: #92400e;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-list li {
+            padding: 8px 0;
+            color: #78350f;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .info-list li::before {
+            content: '✓';
+            color: #059669;
+            font-weight: 700;
+        }
+
+        /* ========== 卡片区块 ========== */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        /* ========== 任务卡片 ========== */
+        .task-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .task-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+        .task-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+            transform: translateX(8px);
+        }
+        .task-card:hover::before { transform: scaleY(1); }
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .task-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task-schedule {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .task-description {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+        .task-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .task-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f9fafb;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .status-badge {
+            padding: 5px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-enabled {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        .status-disabled {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: #6b7280;
+        }
+
+        /* ========== 按钮 ========== */
+        .task-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:hover::after { width: 300px; height: 300px; }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 13px;
+        }
+
+        /* ========== 快速创建卡片 ========== */
+        .quick-create-card {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            border: 2px dashed #667eea;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+        .quick-create-card:hover {
+            background: linear-gradient(135deg, #ddd6fe, #c7b9f8);
+            border-color: #764ba2;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+        .quick-create-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+        .quick-create-desc {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* ========== 空状态 ========== */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #9ca3af;
+        }
+        .empty-state-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        .empty-state-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #6b7280;
+        }
+
+        /* ========== 底部操作 ========== */
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== 加载动画 ========== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== 响应式设计 ========== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .task-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .task-meta { flex-direction: column; gap: 10px; }
+            .task-actions { flex-direction: column; }
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">IOTOR 宜欧特</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="products.html">产品与解决方案</a></li>
+                <li><a href="automation.html">智能方案</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li class="nav-divider"></li>
+                <li><a href="dashboard.html">内部管理</a></li>
+                <li><a href="scheduler.html" class="active">定时任务</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-name-role">
+                    <div class="user-name" id="userName">管理员</div>
+                    <div class="user-role" id="userRole">管理员</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>⏰ 定时任务管理</h1>
+            <p>设置每日自动报告生成，让系统自动追踪产品进度，实现半自动化运营</p>
+        </div>
+
+        <div class="info-box">
+            <div class="info-title">💡 建议配置的定时任务</div>
+            <ul class="info-list">
+                <li><strong>每日进度报告</strong> - 每天早上 9 点生成所有产品的进度报告，包含完成度、待办事项和需要关注的项目</li>
+                <li><strong>周度总结</strong> - 每周一上午 8 点总结上周完成情况，分析进展趋势，列出优先级任务</li>
+                <li><strong>待办提醒</strong> - 工作日下午 6 点提醒未完成的必填任务，确保关键事项不被遗漏</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>📋</span> 已有任务
+            </div>
+            <div id="tasksList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    正在加载任务列表...
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>🚀</span> 快速创建任务
+            </div>
+            <div class="quick-create-card">
+                <div class="quick-create-title">📊 每日产品进度报告</div>
+                <div class="quick-create-desc">
+                    每天早上 9 点自动生成所有产品的进度报告，包含完成度、待办事项和需要关注的项目。报告会自动发送到钉钉群，让团队成员都能及时了解项目进展。
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" onclick="createDailyReportTask()">
+                        ✅ 创建每日报告任务
+                    </button>
+                    <button class="btn btn-secondary" onclick="createWeeklyReportTask()">
+                        📅 创建每周总结任务
+                    </button>
+                    <button class="btn btn-secondary" onclick="createReminderTask()">
+                        🔔 创建待办提醒任务
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary" onclick="window.open('daily-report.html', '_blank')">
+                📊 查看今日报告
+            </button>
+            <button class="btn btn-secondary" onclick="window.open('multi-product-lifecycle.html', '_blank')">
+                📦 多产品管理
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const TASKS_SCRIPT = 'C:/Users/59605/lobsterai/project/iotors-website/scheduled-task/scripts';
+        const SKILLS_ROOT = 'C:/Users/59605/AppData/Roaming/LobsterAI/SKILLs';
+
+        // 认证检查
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+
+            if (!token || !userStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (token.startsWith('local-token-')) {
+                const user = JSON.parse(userStr);
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userRole').textContent = user.role === 'admin' ? '管理员' : user.role;
+            }
+        }
+
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 页面加载时验证认证
+        checkAuth();
+
+        async function loadTasks() {
+            try {
+                document.getElementById('tasksList').innerHTML = `
+                    <div class="info-box" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-left-color: #2563eb;">
+                        <div class="info-title" style="color: #1e40af;">📝 如何管理定时任务</div>
+                        <div style="color: #1e3a8a; margin-top: 10px; line-height: 1.7;">
+                            <p style="margin-bottom: 10px;">定时任务需要通过 Claude 来创建和管理。您可以说：</p>
+                            <ul style="margin-left: 20px; line-height: 2;">
+                                <li>"查看我有哪些定时任务"</li>
+                                <li>"创建一个每天早上 9 点的每日报告任务"</li>
+                                <li>"禁用/启用某个任务"</li>
+                                <li>"删除任务 XXX"</li>
+                                <li>"修改报告时间为 8 点"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 30px; color: #6b7280;">
+                        <p style="font-size: 15px; margin-bottom: 10px;">点击上方"快速创建任务"按钮，即可生成任务配置 →</p>
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('tasksList').innerHTML = `
+                    <div class="info-box" style="background: linear-gradient(135deg, #fee2e2, #fecaca); border-left-color: #ef4444;">
+                        <div class="info-title" style="color: #991b1b;">⚠️ 加载失败</div>
+                        <div style="color: #991b1b; margin-top: 10px;">
+                            无法加载任务列表。请通过对话框管理定时任务。
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function createDailyReportTask() {
+            const taskConfig = {
+                name: "每日产品进度报告",
+                description: "每天早上 9 点生成所有产品的生命周期进度报告",
+                schedule: {
+                    type: "cron",
+                    expression: "0 9 * * *"
+                },
+                prompt: `请生成 IOTOR 产品生命周期管理系统的每日进度报告：
+
+1. 从 localStorage 读取所有产品数据（key: 'iotors_multi_products'）
+2. 计算每个产品的完成度百分比
+3. 统计待办事项和已完成事项数量
+4. 识别需要关注的项目（进度缓慢或即将完成阶段的产品）
+5. 整理所有未完成的必填任务
+
+输出格式要求：
+- 使用清晰的标题和分段
+- 用列表展示数据
+- 标注重要警报
+- 适合在 IM 中阅读
+
+最后提供访问日报页面的链接：daily-report.html`,
+                notifyPlatforms: ["dingtalk"],
+                executionMode: "local",
+                workingDirectory: "C:/Users/59605/lobsterai/project/iotors-website"
+            };
+
+            showCreateTaskDialog(taskConfig);
+        }
+
+        function createWeeklyReportTask() {
+            const taskConfig = {
+                name: "周度产品总结",
+                description: "每周一上午 8 点总结上周产品进展",
+                schedule: {
+                    type: "cron",
+                    expression: "0 8 * * 1"
+                },
+                prompt: `请生成 IOTOR 产品生命周期管理系统的周度总结报告：
+
+1. 从 localStorage 读取所有产品数据
+2. 对比上周和本周的进度变化
+3. 总结每个阶段完成的功能项
+4. 分析进展最快和最慢的产品
+5. 列出下周需要优先完成的任务
+
+输出格式要求：
+- 使用清晰的标题和分段
+- 用数据对比展示进展
+- 用列表展示待办优先级
+- 适合在 IM 中阅读`,
+                notifyPlatforms: ["dingtalk"],
+                executionMode: "local",
+                workingDirectory: "C:/Users/59605/lobsterai/project/iotors-website"
+            };
+
+            showCreateTaskDialog(taskConfig);
+        }
+
+        function createReminderTask() {
+            const taskConfig = {
+                name: "工作待办提醒",
+                description: "工作日下午 6 点提醒未完成的必填任务",
+                schedule: {
+                    type: "cron",
+                    expression: "0 18 * * 1-5"
+                },
+                prompt: `请检查 IOTOR 产品生命周期管理系统中的待办事项：
+
+1. 从 localStorage 读取所有产品数据
+2. 找出所有未完成的必填任务（required: true 且 completed: false）
+3. 按产品和阶段分组整理
+4. 标注最紧急的事项（即将到期的阶段）
+
+输出格式要求：
+- 使用清晰的标题和分段
+- 用列表展示待办事项
+- 按优先级排序
+- 适合在 IM 中阅读
+
+最后提醒：工作再忙也不要忘记关键节点哦！💪`,
+                notifyPlatforms: ["dingtalk"],
+                executionMode: "local",
+                workingDirectory: "C:/Users/59605/lobsterai/project/iotors-website"
+            };
+
+            showCreateTaskDialog(taskConfig);
+        }
+
+        function showCreateTaskDialog(config) {
+            const configText = JSON.stringify(config, null, 2);
+            const message = `📋 确认创建定时任务
+
+任务名称：${config.name}
+执行频率：${config.schedule.type === 'cron' ? getCronReadable(config.schedule.expression) : '一次性'}
+通知平台：${config.notifyPlatforms.length > 0 ? '钉钉' : '无'}
+
+配置详情：
+${configText}
+
+点击确定后，系统会将配置复制到剪贴板，您需要：
+1. 在对话框中粘贴此配置
+2. Claude 会帮您创建定时任务
+3. 创建完成后可在此页面查看`;
+
+            if (confirm(message)) {
+                const instruction = `请帮我创建一个定时任务，配置如下：
+\`\`\`json
+${configText}
+\`\`\`
+
+请使用 scheduled-task 技能的创建任务脚本完成配置。`;
+
+                navigator.clipboard.writeText(instruction).then(() => {
+                    alert(`✅ 任务配置已复制到剪贴板！
+
+接下来：
+1. 在对话框中粘贴此配置（对我说"帮我创建这个定时任务"）
+2. Claude 会帮您创建定时任务
+3. 创建完成后可在此页面查看和管理`);
+                });
+            }
+        }
+
+        function getCronReadable(expression) {
+            const expressions = {
+                "0 9 * * *": "每天早上 9:00",
+                "0 8 * * 1": "每周一 8:00",
+                "0 6 * * *": "每天早上 6:00",
+                "0 18 * * *": "每天下午 6:00",
+                "0 18 * * 1-5": "工作日（周一至周五）下午 6:00"
+            };
+            return expressions[expression] || `Cron: ${expression}`;
+        }
+
+        loadTasks();
+    </script>
+</body>
+</html>

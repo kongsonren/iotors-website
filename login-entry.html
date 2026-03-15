@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOTOR 内部管理系统 - 登录入口</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 480px;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .logo h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo p { color: #666; margin-top: 10px; font-size: 16px; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .credentials {
+            background: #fff9e6;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .credentials h4 { color: #92400e; font-size: 14px; margin-bottom: 8px; }
+        .credentials p { color: #78350f; font-size: 13px; line-height: 1.8; }
+        .credentials code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+        }
+        .status {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .status p { color: #667eea; font-size: 14px; }
+        @media (max-width: 768px) { .container { padding: 40px 30px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>IOTOR 宜欧特</h1>
+            <p>内部管理系统</p>
+        </div>
+        <div class="credentials">
+            <h4>🔐 登录凭据</h4>
+            <p>用户名：<code>admin</code></p>
+            <p>密码：<code>rxy2109#</code></p>
+        </div>
+        <a href="login.html" class="btn btn-primary">进入登录页面 →</a>
+        <a href="dashboard.html" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">直接进入后台（已登录）</a>
+        <div class="status">
+            <p>✅ 服务器运行正常 | http://localhost:3000</p>
+        </div>
+    </div>
+</body>
+</html>

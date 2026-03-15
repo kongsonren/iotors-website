@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品管理 - IOTOR 宜欧特</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .nav-links a:hover { background: #f0f4ff; color: #667eea; }
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .nav-divider { width: 1px; height: 20px; background: #ddd; margin: 0 5px; }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+        .page-subtitle { color: #6b7280; font-size: 14px; }
+
+        .add-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .stat-card.blue { border-left-color: #3b82f6; }
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.purple { border-left-color: #8b5cf6; }
+        .stat-card.orange { border-left-color: #f59e0b; }
+
+        .stat-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .stat-icon.blue { background: #dbeafe; }
+        .stat-icon.green { background: #d1fae5; }
+        .stat-icon.purple { background: #ede9fe; }
+        .stat-icon.orange { background: #fef3c7; }
+
+        .stat-label { color: #6b7280; font-size: 13px; margin-bottom: 8px; }
+        .stat-value { font-size: 32px; font-weight: 700; color: #111827; }
+        .stat-change { font-size: 12px; color: #10b981; margin-top: 8px; }
+
+        /* 行业分类标签 */
+        .industry-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .industry-tab {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .industry-tab:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        .industry-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .product-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+        .product-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            transform: translateY(-3px);
+            cursor: pointer;
+        }
+        .edit-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+        .product-card:hover .edit-btn { opacity: 1; }
+        .edit-btn:hover { background: #667eea; color: white; border-color: #667eea; }
+        .product-card { position: relative; }
+        .permission-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #e0e7ff;
+            color: #4338ca;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            margin: 2px;
+        }
+        .permission-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+        .content-preview {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+            line-height: 1.4;
+            max-height: 3.6em;
+            overflow: hidden;
+            position: relative;
+        }
+        .content-preview::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(transparent, white);
+        }
+        .form-textarea { resize: vertical; min-height: 80px; }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e5e7eb;
+        }
+        .checkbox-item:hover { background: #f3f4f6; }
+        .checkbox-item input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+        .checkbox-item label { cursor: pointer; font-size: 13px; flex: 1; }
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .permission-item input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+        .permission-item label { cursor: pointer; font-size: 13px; flex: 1; font-weight: 500; }
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            min-height: 42px;
+            background: white;
+        }
+        .tag-input-container:focus-within {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .tag-item {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .tag-remove:hover { color: #dc2626; }
+        .tag-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 100px;
+            font-size: 14px;
+        }
+        .product-header {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .product-icon {
+            width: 56px; height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .product-icon.lighting { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+        .product-icon.appliance { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+        .product-icon.pet { background: linear-gradient(135deg, #fde68a, #fcd34d); }
+
+        .product-info { flex: 1; min-width: 0; }
+        .product-name { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+        .product-category { font-size: 12px; color: #9ca3af; }
+        .product-desc { font-size: 13px; color: #6b7280; margin-bottom: 12px; line-height: 1.5; }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-price { font-size: 20px; font-weight: 700; color: #10b981; }
+        .product-stock { font-size: 12px; color: #f59e0b; }
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .product-tag {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* 产品生命周期 */
+        .lifecycle-timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+        .lifecycle-item {
+            position: relative;
+            padding-bottom: 16px;
+        }
+        .lifecycle-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+        .lifecycle-item::after {
+            content: '';
+            position: absolute;
+            left: -18px;
+            top: 20px;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        .lifecycle-item:last-child::after { display: none; }
+        .lifecycle-title { font-size: 13px; font-weight: 600; color: #111827; }
+        .lifecycle-date { font-size: 11px; color: #9ca3af; }
+
+        /* 生命周期阶段详细视图 */
+        .lifecycle-stage-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        .lifecycle-stage-card:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+        .lifecycle-stage-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .lifecycle-stage-icon {
+            width: 48px; height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .lifecycle-stage-info { flex: 1; }
+        .lifecycle-stage-title { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+        .lifecycle-stage-desc { font-size: 13px; color: #6b7280; }
+        .lifecycle-stage-date {
+            font-size: 12px;
+            color: #9ca3af;
+            background: #f3f4f6;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .lifecycle-section { margin-top: 16px; }
+        .lifecycle-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        .feature-status {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .feature-status.pending { background: #f59e0b; }
+        .feature-status.completed { background: #10b981; }
+        .feature-status.required { border: 2px solid #ef4444; }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .checklist-item:hover { background: #f3f4f6; }
+        .checklist-item input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+        .checklist-item label { cursor: pointer; font-size: 13px; flex: 1; }
+
+        .automation-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            border: 1px solid #bae6fd;
+        }
+        .automation-info { display: flex; align-items: center; gap: 10px; }
+        .automation-toggle {
+            position: relative;
+            width: 44px; height: 24px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .automation-toggle.active { background: linear-gradient(135deg, #10b981, #059669); }
+        .automation-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px;
+            width: 18px; height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .automation-toggle.active::after { left: 23px; }
+
+        .stage-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .stage-tab {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .stage-tab:hover { border-color: #667eea; color: #667eea; }
+        .stage-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .stage-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .stage-stat {
+            text-align: center;
+            padding: 8px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        .stage-stat-value { font-size: 18px; font-weight: 700; color: #111827; }
+        .stage-stat-label { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+        /* 利润率分析 */
+        .margin-item {
+            padding: 14px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .margin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .margin-name { font-size: 13px; font-weight: 600; color: #111827; }
+        .margin-value { font-size: 14px; font-weight: 700; color: #10b981; }
+        .margin-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .margin-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 3px;
+        }
+
+        /* 供应链 */
+        .supplier-item {
+            padding: 14px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #fcd34d;
+        }
+        .supplier-name { font-size: 14px; font-weight: 600; color: #92400e; }
+        .supplier-desc { font-size: 12px; color: #b45309; margin-top: 4px; }
+
+        /* 模态框中的管理列表样式 */
+        #supplierManageList .supplier-item,
+        #customerManageList .supplier-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+        #supplierManageList .supplier-name,
+        #customerManageList .supplier-name {
+            color: #111827;
+        }
+        #supplierManageList .supplier-desc,
+        #customerManageList .supplier-desc {
+            color: #6b7280;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary { background: #f3f4f6; color: #374151; }
+        .btn-secondary:hover { background: #e5e7eb; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .modal-title { font-size: 20px; font-weight: 700; color: #111827; }
+        .modal-close {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        .modal-close:hover { background: #e5e7eb; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 8px; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .main-container { padding: 0 20px; }
+            .content-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .product-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo" style="font-size: 18px;">← 返回后台首页</a>
+            <ul class="nav-links" style="gap: 20px;">
+                <li><a href="products.html" class="active" style="font-size: 14px;">产品管理</a></li>
+                <li><a href="lifecycle-manager.html" style="font-size: 14px;">生命周期管理</a></li>
+                <li><a href="team.html" style="font-size: 14px;">团队管理</a></li>
+                <li><a href="orders.html" style="font-size: 14px;">订单管理</a></li>
+                <li><a href="revenue.html" style="font-size: 14px;">营收管理</a></li>
+                <li class="nav-divider"></li>
+                <li><a href="../iotors-dashboard/index.html" style="font-size: 14px;">运营看板</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <div>
+                <div class="page-title">📦 产品管理</div>
+                <div class="page-subtitle">💡 氛围照明类 · 🏠 3C 数码消费类 · 🐾 宠物智能设备类</div>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="add-btn" onclick="window.location.href='multi-product-lifecycle.html'" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <span>📊</span> 多产品管理
+                </button>
+                <button class="add-btn" onclick="showAddModal()">
+                    <span>+</span> 添加产品
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-icon blue">📦</div>
+                <div class="stat-label">产品总数</div>
+                <div class="stat-value" id="productCount">0</div>
+                <div class="stat-change">📈 持续增加</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon green">💰</div>
+                <div class="stat-label">平均利润率</div>
+                <div class="stat-value" id="avgMargin">0%</div>
+                <div class="stat-change">📊 健康水平</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-icon purple">🏭</div>
+                <div class="stat-label">供应商数量</div>
+                <div class="stat-value" id="supplierCount">0</div>
+                <div class="stat-change">🤝 稳定合作</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon orange">📊</div>
+                <div class="stat-label">库存周转率</div>
+                <div class="stat-value" id="turnoverRate">0</div>
+                <div class="stat-change">🔄 天</div>
+            </div>
+        </div>
+
+        <!-- 行业分类 -->
+        <div class="industry-tabs">
+            <div class="industry-tab active" onclick="filterProducts('all')">全部产品</div>
+            <div class="industry-tab" onclick="filterProducts('lighting')">💡 氛围照明类</div>
+            <div class="industry-tab" onclick="filterProducts('appliance')">🏠 3C 数码消费类</div>
+            <div class="industry-tab" onclick="filterProducts('pet')">🐾 宠物智能设备类</div>
+        </div>
+
+        <div class="content-grid">
+            <div class="left-column">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">📋 产品库</h2>
+                        <button class="btn btn-secondary" onclick="showAddModal()">+ 新增</button>
+                    </div>
+                    <div class="product-list" id="productList"></div>
+                </div>
+            </div>
+            <div class="right-column">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">🔄 产品生命周期管理</h2>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-secondary" onclick="showAutomationLog()" style="padding:6px 12px;font-size:12px;">📊 执行日志</button>
+                            <button class="btn btn-secondary" onclick="toggleLifecycleView()" style="padding:6px 12px;font-size:12px;">📊 切换视图</button>
+                        </div>
+                    </div>
+                    <div class="stage-tabs" id="stageTabs"></div>
+                    <div id="lifecycleDetail"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">📊 利润率分析</h2>
+                    </div>
+                    <div id="marginList"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">🏭 供应商</h2>
+                        <button class="btn btn-secondary" onclick="showSupplierManageModal()" style="padding:6px 12px;font-size:12px;">⚙️ 管理</button>
+                    </div>
+                    <div id="supplierList"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">👥 客户/渠道</h2>
+                        <button class="btn btn-secondary" onclick="showCustomerManageModal()" style="padding:6px 12px;font-size:12px;">⚙️ 管理</button>
+                    </div>
+                    <div id="customerList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加产品模态框 -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">📦 添加产品</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="addForm" onsubmit="addProduct(event)">
+                <div class="form-group">
+                    <label class="form-label">产品名称</label>
+                    <input type="text" class="form-input" id="productName" required placeholder="输入产品名称">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">产品类别</label>
+                        <select class="form-select" id="productCategory">
+                            <option value="lighting">💡 氛围照明类</option>
+                            <option value="appliance">🏠 3C 数码消费类</option>
+                            <option value="pet">🐾 宠物智能设备类</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">价格 (¥)</label>
+                        <input type="number" class="form-input" id="productPrice" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">成本价 (¥)</label>
+                        <input type="number" class="form-input" id="productCost" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">库存数量</label>
+                        <input type="number" class="form-input" id="productStock" placeholder="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">产品描述</label>
+                    <textarea class="form-textarea" id="productDesc" rows="3" placeholder="产品特点和卖点"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">工作内容说明</label>
+                    <textarea class="form-textarea" id="productWorkContent" rows="4" placeholder="产品运营策略、管理职责等详细说明"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">供应商（多选）</label>
+                    <div class="checkbox-group" id="supplierCheckboxes"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">客户/渠道（多选）</label>
+                    <div class="checkbox-group" id="customerCheckboxes"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">权限配置</label>
+                    <div class="permissions-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_view_product" value="查看产品管理">
+                            <label for="perm_view_product">📦 查看产品管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_edit_product" value="编辑产品管理">
+                            <label for="perm_edit_product">✏️ 编辑产品管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_view_order" value="查看订单管理">
+                            <label for="perm_view_order">🛒 查看订单管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_edit_order" value="编辑订单管理">
+                            <label for="perm_edit_order">🛒 编辑订单管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_view_revenue" value="查看营收管理">
+                            <label for="perm_view_revenue">💰 查看营收管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_edit_revenue" value="编辑营收管理">
+                            <label for="perm_edit_revenue">💰 编辑营收管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_view_operations" value="查看运营看板">
+                            <label for="perm_view_operations">📊 查看运营看板</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm_edit_operations" value="编辑运营看板">
+                            <label for="perm_edit_operations">📊 编辑运营看板</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">添加产品</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 编辑产品模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">✏️ 编辑产品信息</div>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+            <form id="editForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label class="form-label">产品名称</label>
+                    <input type="text" class="form-input" id="editProductName" required placeholder="输入产品名称">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">产品类别</label>
+                        <select class="form-select" id="editProductCategory">
+                            <option value="lighting">💡 氛围照明类</option>
+                            <option value="appliance">🏠 3C 数码消费类</option>
+                            <option value="pet">🐾 宠物智能设备类</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">价格 (¥)</label>
+                        <input type="number" class="form-input" id="editProductPrice" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">成本价 (¥)</label>
+                        <input type="number" class="form-input" id="editProductCost" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">库存数量</label>
+                        <input type="number" class="form-input" id="editProductStock" placeholder="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">产品描述</label>
+                    <textarea class="form-textarea" id="editProductDesc" rows="3" placeholder="产品特点和卖点"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">工作内容说明</label>
+                    <textarea class="form-textarea" id="editProductWorkContent" rows="4" placeholder="产品运营策略、管理职责等详细说明"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">供应商（多选）</label>
+                    <div class="checkbox-group" id="editSupplierCheckboxes"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">客户/渠道（多选）</label>
+                    <div class="checkbox-group" id="editCustomerCheckboxes"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">权限配置</label>
+                    <div class="permissions-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_view_product" value="查看产品管理">
+                            <label for="edit_perm_view_product">📦 查看产品管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_edit_product" value="编辑产品管理">
+                            <label for="edit_perm_edit_product">✏️ 编辑产品管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_view_order" value="查看订单管理">
+                            <label for="edit_perm_view_order">🛒 查看订单管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_edit_order" value="编辑订单管理">
+                            <label for="edit_perm_edit_order">🛒 编辑订单管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_view_revenue" value="查看营收管理">
+                            <label for="edit_perm_view_revenue">💰 查看营收管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_edit_revenue" value="编辑营收管理">
+                            <label for="edit_perm_edit_revenue">💰 编辑营收管理</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_view_operations" value="查看运营看板">
+                            <label for="edit_perm_view_operations">📊 查看运营看板</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="edit_perm_edit_operations" value="编辑运营看板">
+                            <label for="edit_perm_edit_operations">📊 编辑运营看板</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">保存修改</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 供应商管理模态框 -->
+    <div class="modal" id="supplierManageModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <div class="modal-title">🏭 供应商管理</div>
+                <button class="modal-close" onclick="closeSupplierManageModal()">×</button>
+            </div>
+            <div class="form-group" style="margin-top: 20px;">
+                <button type="button" class="add-btn" onclick="showAddSupplierForm()" style="display: inline-flex;">+ 添加供应商</button>
+            </div>
+            <div id="addSupplierFormContainer" style="display: none; margin-top: 20px;">
+                <form onsubmit="addSupplier(event)" class="form-group">
+                    <div class="form-group">
+                        <label class="form-label">供应商名称</label>
+                        <input type="text" class="form-input" id="newSupplierName" required placeholder="输入供应商名称">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">描述</label>
+                        <input type="text" class="form-input" id="newSupplierDesc" required placeholder="例：主营：LED 灯带、智能照明 · 合作 3 年">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">权限配置</label>
+                        <div class="permissions-grid">
+                            <div class="permission-item">
+                                <input type="checkbox" id="supplier_perm_view" value="查看供应商">
+                                <label for="supplier_perm_view">👁️ 查看供应商</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="supplier_perm_edit" value="编辑供应商">
+                                <label for="supplier_perm_edit">✏️ 编辑供应商</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">添加供应商</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddSupplierForm()" style="flex: 1;">取消</button>
+                    </div>
+                </form>
+            </div>
+            <div id="supplierManageList" style="margin-top: 20px; max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- 客户管理模态框 -->
+    <div class="modal" id="customerManageModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <div class="modal-title">👥 客户/渠道管理</div>
+                <button class="modal-close" onclick="closeCustomerManageModal()">×</button>
+            </div>
+            <div class="form-group" style="margin-top: 20px;">
+                <button type="button" class="add-btn" onclick="showAddCustomerForm()" style="display: inline-flex;">+ 添加客户/渠道</button>
+            </div>
+            <div id="addCustomerFormContainer" style="display: none; margin-top: 20px;">
+                <form onsubmit="addCustomer(event)" class="form-group">
+                    <div class="form-group">
+                        <label class="form-label">客户/渠道名称</label>
+                        <input type="text" class="form-input" id="newCustomerName" required placeholder="输入客户或渠道名称">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">权限配置</label>
+                        <div class="permissions-grid">
+                            <div class="permission-item">
+                                <input type="checkbox" id="customer_perm_view" value="查看客户">
+                                <label for="customer_perm_view">👁️ 查看客户</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="customer_perm_edit" value="编辑客户">
+                                <label for="customer_perm_edit">✏️ 编辑客户</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">添加客户</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddCustomerForm()" style="flex: 1;">取消</button>
+                    </div>
+                </form>
+            </div>
+            <div id="customerManageList" style="margin-top: 20px; max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- 生命周期阶段管理模态框 -->
+    <div class="modal" id="lifecycleManageModal">
+        <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <div class="modal-title">🔄 产品生命周期管理</div>
+                <button class="modal-close" onclick="closeLifecycleManageModal()">×</button>
+            </div>
+            <div id="lifecycleManageContent" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <!-- 自动化任务日志 -->
+    <div class="modal" id="automationLogModal">
+        <div class="modal-content" style="max-width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <div class="modal-title">📊 自动化任务执行日志</div>
+                <button class="modal-close" onclick="closeAutomationLogModal()">×</button>
+            </div>
+            <div id="automationLogContent" style="margin-top: 20px;">
+                <div style="text-align: center; padding: 40px; color: #9ca3af;">暂无执行记录</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const Storage = {
+            get: (key, defaultValue) => {
+                const data = localStorage.getItem('iotors_' + key);
+                return data ? JSON.parse(data) : defaultValue;
+            },
+            set: (key, value) => {
+                localStorage.setItem('iotors_' + key, JSON.stringify(value));
+            }
+        };
+
+        const categoryIcons = { lighting: '💡', appliance: '🏠', pet: '🐾' };
+        const categoryNames = { lighting: '氛围照明类', appliance: '3C 数码消费类', pet: '宠物智能设备类' };
+
+        const defaultProducts = [
+            {
+                id: 1,
+                name: '高压 RGB CW 幻彩灯带',
+                category: 'lighting',
+                price: 299,
+                cost: 150,
+                stock: 500,
+                desc: '12V/24V 低压安全供电，1600 万色彩，APP/蓝牙控制，音乐律动',
+                supplier: '深圳 XX 照明',
+                tags: ['热销', '氛围照明'],
+                workContent: '负责氛围照明产品线全生命周期管理，包括市场调研、产品定义、供应链管理、质量控制、营销策略。协调研发、设计、生产、销售各环节，确保产品按时上市并达成销售目标。重点关注 LED 灯带的光效、色彩还原度、智能控制体验。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '查看营收管理'],
+                suppliers: ['深圳 XX 照明有限公司', '中山 XX 光电科技'],
+                customers: ['Amazon', 'eBay', '独立站']
+            },
+            {
+                id: 2,
+                name: '低压 RGB CW 幻彩灯带',
+                category: 'lighting',
+                price: 199,
+                cost: 95,
+                stock: 300,
+                desc: '5V 安全低压，USB 供电，柔光均匀，支持语音控制',
+                supplier: '中山 XX 光电',
+                tags: ['爆款', '氛围照明'],
+                workContent: '负责低压灯带产品的日常运营，包括产品上架、价格调整、库存管理、促销活动策划。监控销售数据，分析用户反馈，持续优化产品性能和用户体验。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看运营看板'],
+                suppliers: ['中山 XX 光电科技'],
+                customers: ['京东自营', '天猫旗舰店']
+            },
+            {
+                id: 3,
+                name: '蓝牙驱动控制器',
+                category: 'lighting',
+                price: 89,
+                cost: 40,
+                stock: 1000,
+                desc: '支持蓝牙 5.0，兼容 iOS/Android，可控制 4 路 RGB CW 信号',
+                supplier: '深圳 XX 智能',
+                tags: ['核心配件', '氛围照明'],
+                workContent: '负责控制器产品的技术对接和兼容性测试，确保与各类灯带完美匹配。管理产品研发进度，协调软硬件开发团队，优化蓝牙连接稳定性。制定产品定价策略，拓展销售渠道。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理'],
+                suppliers: ['深圳 XX 智能科技', '东莞 XX 电子'],
+                customers: ['Amazon', '独立站', '批发商']
+            },
+            {
+                id: 4,
+                name: '适配器电源',
+                category: 'lighting',
+                price: 59,
+                cost: 25,
+                stock: 1500,
+                desc: '12V/24V 多规格，过流保护，3C 认证，安全稳定',
+                supplier: '东莞 XX 电源',
+                tags: ['配件', '氛围照明'],
+                workContent: '负责电源适配器的采购和品质管理，确保产品通过各项安全认证。管理供应商关系，优化采购成本。监控产品质量，处理售后问题。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理'],
+                suppliers: ['东莞 XX 电源厂', '深圳 XX 电子'],
+                customers: ['Amazon', 'eBay', '独立站', '京东自营']
+            },
+            {
+                id: 5,
+                name: '幻彩蓝牙 PD 快充电源',
+                category: 'appliance',
+                price: 159,
+                cost: 75,
+                stock: 400,
+                desc: '支持 PD65W 快充，幻彩灯光效果，多协议兼容，安全快充',
+                supplier: '深圳 XX 电器',
+                tags: ['3C 数码', 'PD 快充'],
+                workContent: '负责 3C 数码消费类产品的市场拓展和渠道管理，开拓线上线下销售渠道，与电商平台合作运营。管理产品定价策略，监控竞争对手动态，制定差异化竞争策略。重点关注快充协议兼容性和安全性。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理'],
+                suppliers: ['深圳 XX 电器厂', '东莞 XX 模具'],
+                customers: ['拼多多', '苏宁易购', '小红书', '独立站']
+            },
+            {
+                id: 6,
+                name: '幻彩蓝牙杯垫',
+                category: 'appliance',
+                price: 129,
+                cost: 55,
+                stock: 350,
+                desc: 'RGB 炫彩灯效，无线充电，触控调节，防水设计',
+                supplier: '广州 XX 智能',
+                tags: ['3C 数码', '桌面美学'],
+                workContent: '负责桌面美学产品的产品规划和创新，研究用户需求，设计符合现代审美的产品功能。管理产品研发进度，协调软硬件开发团队，确保产品技术领先。制定品牌营销策略，打造网红爆款。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理', '编辑营收管理'],
+                suppliers: ['广州 XX 智能科技', '深圳 XX 电子'],
+                customers: ['Amazon', '天猫旗舰店', '小红书', '抖音电商']
+            },
+            {
+                id: 7,
+                name: '幻彩蓝牙插座',
+                category: 'appliance',
+                price: 99,
+                cost: 45,
+                stock: 600,
+                desc: '智能 APP 控制，RGB 氛围灯，定时开关，远程操控',
+                supplier: '佛山 XX 电器',
+                tags: ['3C 数码', '智能家居'],
+                workContent: '负责智能家居产品线的日常运营，包括产品上架、价格调整、库存管理、促销活动策划。监控销售数据，分析用户反馈，持续优化产品功能和用户体验。拓展智能家居生态合作。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理'],
+                suppliers: ['佛山 XX 电器厂', '中山 XX 智能'],
+                customers: ['京东自营', '天猫旗舰店', 'Amazon', '独立站']
+            },
+            {
+                id: 8,
+                name: '智能幻彩脖圈',
+                category: 'pet',
+                price: 199,
+                cost: 90,
+                stock: 300,
+                desc: '蓝牙 APP 控制，1600 万色彩，IP67 防水，夜跑安全警示',
+                supplier: '宁波 XX 宠物智能',
+                tags: ['宠物智能', '安全警示'],
+                workContent: '负责宠物智能设备的产品规划和创新，研究宠物行为学和养宠场景，设计符合宠物需求的产品功能。管理产品研发进度，协调软硬件开发团队，确保产品技术领先。制定品牌营销策略，打造宠物智能用品品牌形象。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理', '编辑营收管理'],
+                suppliers: ['宁波 XX 宠物智能科技', '深圳 XX 电子'],
+                customers: ['Amazon', 'Chewy', '独立站', '宠物店连锁']
+            },
+            {
+                id: 9,
+                name: '智能幻彩猫笼',
+                category: 'pet',
+                price: 899,
+                cost: 450,
+                stock: 100,
+                desc: '智能温控，RGB 氛围照明，APP 远程监控，多猫家庭适用',
+                supplier: '杭州 XX 宠物用品',
+                tags: ['宠物智能', '高端产品'],
+                workContent: '负责高端宠物智能产品线的整体规划，包括市场定位、用户研究、产品定义、供应链管理。协调设计、研发、生产、营销各环节，确保产品高品质交付。建立高端品牌形象，拓展高端宠物用品市场。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理', '编辑营收管理', '查看运营看板', '编辑运营看板'],
+                suppliers: ['杭州 XX 宠物用品有限公司', '上海 XX 智能科技'],
+                customers: ['Amazon', '天猫旗舰店', '京东自营', '高端宠物店']
+            },
+            {
+                id: 10,
+                name: '智能幻彩通风机',
+                category: 'pet',
+                price: 299,
+                cost: 140,
+                stock: 250,
+                desc: '智能温控启停，RGB 灯光，超静音，猫砂盆专用',
+                supplier: '深圳 XX 宠物科技',
+                tags: ['宠物智能', '环境优化'],
+                workContent: '负责宠物环境优化产品的开发和运营，研究宠物生活环境需求，开发改善宠物生活质量的产品。管理产品上市全流程，包括定价、推广、渠道建设。收集用户反馈，持续迭代产品功能。',
+                permissions: ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理'],
+                suppliers: ['深圳 XX 宠物科技有限公司', '东莞 XX 电机厂'],
+                customers: ['Amazon', '独立站', '宠物店连锁', '天猫旗舰店']
+            }
+        ];
+
+        const defaultSuppliers = [
+            { id: 1, name: '深圳 XX 照明有限公司', desc: '主营：LED 灯带、智能照明 · 合作 3 年' },
+            { id: 2, name: '中山 XX 光电科技', desc: '主营：台灯、筒灯 · 合作 2 年' },
+            { id: 3, name: '深圳 XX 智能科技', desc: '主营：蓝牙控制器、智能驱动 · 合作 2 年' },
+            { id: 4, name: '东莞 XX 电源厂', desc: '主营：电源适配器、充电器 · 合作 3 年' },
+            { id: 5, name: '深圳 XX 电器厂', desc: '主营：3C 数码、小家电 · 合作 2 年' },
+            { id: 6, name: '广州 XX 智能科技', desc: '主营：无线充电、桌面美学 · 合作 1 年' },
+            { id: 7, name: '佛山 XX 电器厂', desc: '主营：智能插座、小家电 · 合作 2 年' },
+            { id: 8, name: '宁波 XX 宠物智能科技', desc: '主营：宠物智能设备 · 合作 2 年' },
+            { id: 9, name: '杭州 XX 宠物用品有限公司', desc: '主营：宠物用品、猫笼 · 合作 1 年' },
+            { id: 10, name: '深圳 XX 宠物科技有限公司', desc: '主营：宠物智能通风、环境优化 · 合作 1 年' },
+            { id: 11, name: '东莞 XX 电子', desc: '主营：电子元件、PCBA · 合作 3 年' },
+            { id: 12, name: '东莞 XX 电机厂', desc: '主营：直流电机、通风机 · 合作 2 年' }
+        ];
+
+        const defaultCustomers = ['Amazon', 'eBay', '独立站', '京东自营', '天猫旗舰店', '拼多多', '苏宁易购', '小红书', 'Chewy', '宠物店连锁', '抖音电商', '批发商', '高端宠物店'];
+
+        // 产品生命周期阶段配置 - 每个阶段包含功能、内容、自动化任务
+        const lifecycleStages = [
+            {
+                id: 1,
+                title: '产品立项',
+                icon: '📋',
+                defaultDate: '2025-01-15',
+                description: '市场调研、需求分析、产品定义',
+                features: [
+                    { name: '市场需求文档', type: 'document', required: true, status: 'pending' },
+                    { name: '竞品分析报告', type: 'document', required: true, status: 'pending' },
+                    { name: '产品 PRD 文档', type: 'document', required: true, status: 'pending' },
+                    { name: '成本预估表', type: 'spreadsheet', required: true, status: 'pending' },
+                    { name: '立项评审会议', type: 'meeting', required: true, status: 'pending' }
+                ],
+                content: {
+                    marketSize: '', // 市场规模
+                    targetUsers: '', // 目标用户
+                    painPoints: '', // 痛点分析
+                    productPositioning: '', // 产品定位
+                    usp: '' // 独特卖点
+                },
+                automation: [
+                    { id: 'auto_research', name: '自动生成竞品分析报告', trigger: 'stage_start', api: '/api/generate-competitive-analysis', enabled: false },
+                    { id: 'auto_prd', name: 'AI 辅助生成 PRD 文档', trigger: 'manual', api: '/api/generate-prd', enabled: false },
+                    { id: 'auto_notification', name: '通知相关干系人', trigger: 'stage_start', api: '/api/notify-stakeholders', enabled: true }
+                ],
+                checklist: [
+                    { id: 'check_market', text: '完成市场调研报告', completed: false },
+                    { id: 'check_users', text: '明确目标用户群体', completed: false },
+                    { id: 'check_pricing', text: '确定产品定价策略', completed: false },
+                    { id: 'check_timeline', text: '制定项目时间表', completed: false }
+                ]
+            },
+            {
+                id: 2,
+                title: '样品打样',
+                icon: '🔧',
+                defaultDate: '2025-02-20',
+                description: '设计验证、样品制作、功能测试',
+                features: [
+                    { name: '工业设计图纸', type: 'file', required: true, status: 'pending' },
+                    { name: '3D 建模文件', type: 'file', required: true, status: 'pending' },
+                    { name: '首样样品', type: 'physical', required: true, status: 'pending' },
+                    { name: '功能测试报告', type: 'document', required: true, status: 'pending' },
+                    { name: '样品评审会议', type: 'meeting', required: true, status: 'pending' }
+                ],
+                content: {
+                    designSpecs: '', // 设计规格
+                    materials: '', // 材料清单
+                    suppliers: '', // 供应商选择
+                    testResults: '', // 测试结果
+                    improvements: '' // 改进建议
+                },
+                automation: [
+                    { id: 'auto_supplier_match', name: '智能匹配供应商', trigger: 'stage_start', api: '/api/match-suppliers', enabled: true },
+                    { id: 'auto_bom', name: '自动生成 BOM 表', trigger: 'design_complete', api: '/api/generate-bom', enabled: false },
+                    { id: 'auto_tracking', name: '样品进度追踪', trigger: 'daily', api: '/api/sample-tracking', enabled: true }
+                ],
+                checklist: [
+                    { id: 'check_design', text: '完成工业设计定稿', completed: false },
+                    { id: 'check_mold', text: '开模完成', completed: false },
+                    { id: 'check_sample', text: '首样制作完成', completed: false },
+                    { id: 'check_test', text: '功能测试通过', completed: false }
+                ]
+            },
+            {
+                id: 3,
+                title: '小批量试产',
+                icon: '🏭',
+                defaultDate: '2025-03-10',
+                description: '工艺验证、质量检测、产能评估',
+                features: [
+                    { name: '生产工艺文件', type: 'document', required: true, status: 'pending' },
+                    { name: '质检标准文档', type: 'document', required: true, status: 'pending' },
+                    { name: '试产报告', type: 'document', required: true, status: 'pending' },
+                    { name: '成本核算表', type: 'spreadsheet', required: true, status: 'pending' },
+                    { name: '试产评审会议', type: 'meeting', required: true, status: 'pending' }
+                ],
+                content: {
+                    productionQty: '', // 试产数量
+                    yieldRate: '', // 良率
+                    qualityIssues: '', // 质量问题
+                    processOptimization: '', // 工艺优化
+                   产能评估：'' // 产能评估
+                },
+                automation: [
+                    { id: 'auto_quality', name: '质量数据自动采集', trigger: 'production_start', api: '/api/quality-data', enabled: true },
+                    { id: 'auto_report', name: '自动生成试产报告', trigger: 'production_complete', api: '/api/generate-trial-report', enabled: false },
+                    { id: 'auto_alert', name: '异常自动预警', trigger: 'realtime', api: '/api/quality-alert', enabled: true }
+                ],
+                checklist: [
+                    { id: 'check_materials', text: '原材料准备完成', completed: false },
+                    { id: 'check_line', text: '生产线调试完成', completed: false },
+                    { id: 'check_production', text: '小批量生产完成', completed: false },
+                    { id: 'check_qc', text: '质量检验通过', completed: false }
+                ]
+            },
+            {
+                id: 4,
+                title: '正式上市',
+                icon: '🚀',
+                defaultDate: '2025-04-01',
+                description: '产品发布、渠道铺货、销售启动',
+                features: [
+                    { name: '产品详情页', type: 'webpage', required: true, status: 'pending' },
+                    { name: '产品宣传册', type: 'document', required: true, status: 'pending' },
+                    { name: '定价策略文档', type: 'document', required: true, status: 'pending' },
+                    { name: '渠道合作协议', type: 'document', required: true, status: 'pending' },
+                    { name: '上市发布会', type: 'event', required: true, status: 'pending' }
+                ],
+                content: {
+                    launchDate: '', // 上市日期
+                    launchChannels: '', // 上市渠道
+                    pricingStrategy: '', // 定价策略
+                    salesTargets: '', // 销售目标
+                    marketingBudget: '' // 营销预算
+                },
+                automation: [
+                    { id: 'auto_listing', name: '自动上架到电商平台', trigger: 'launch_date', api: '/api/auto-listing', enabled: true },
+                    { id: 'auto_inventory', name: '库存同步更新', trigger: 'realtime', api: '/api/sync-inventory', enabled: true },
+                    { id: 'auto_price', name: '动态定价调整', trigger: 'daily', api: '/api/dynamic-pricing', enabled: false }
+                ],
+                checklist: [
+                    { id: 'check_pages', text: '产品页面制作完成', completed: false },
+                    { id: 'check_stock', text: '首批库存入库', completed: false },
+                    { id: 'check_channels', text: '销售渠道开通', completed: false },
+                    { id: 'check_launch', text: '上市发布会举办', completed: false }
+                ]
+            },
+            {
+                id: 5,
+                title: '营销推广',
+                icon: '📢',
+                defaultDate: '2025-04-15',
+                description: '品牌推广、流量获取、销售转化',
+                features: [
+                    { name: '营销计划书', type: 'document', required: true, status: 'pending' },
+                    { name: '广告投放计划', type: 'spreadsheet', required: true, status: 'pending' },
+                    { name: '内容营销素材', type: 'media', required: true, status: 'pending' },
+                    { name: 'KOL 合作名单', type: 'document', required: true, status: 'pending' },
+                    { name: '营销效果周报', type: 'document', required: true, status: 'pending' }
+                ],
+                content: {
+                    marketingChannels: '', // 营销渠道
+                    adBudget: '', // 广告预算
+                    kpiTargets: '', // KPI 目标
+                    contentCalendar: '', // 内容日历
+                    performanceData: '' // 效果数据
+                },
+                automation: [
+                    { id: 'auto_social', name: '社交媒体自动发布', trigger: 'scheduled', api: '/api/auto-social', enabled: true },
+                    { id: 'auto_ads', name: '广告投放优化', trigger: 'daily', api: '/api/optimize-ads', enabled: true },
+                    { id: 'auto_report', name: '营销数据日报', trigger: 'daily', api: '/api/marketing-report', enabled: true },
+                    { id: 'auto_seo', name: 'SEO 内容优化', trigger: 'weekly', api: '/api/seo-optimize', enabled: false }
+                ],
+                checklist: [
+                    { id: 'check_plan', text: '营销计划制定完成', completed: false },
+                    { id: 'check_content', text: '营销素材准备完成', completed: false },
+                    { id: 'check_kol', text: 'KOL 合作签约', completed: false },
+                    { id: 'check_ads', text: '广告投放启动', completed: false }
+                ]
+            }
+        ];
+
+        // 产品生命周期事件（保持向后兼容）
+        const lifecycleEvents = lifecycleStages.map(s => ({ title: s.title, date: s.defaultDate }));
+
+        let currentFilter = 'all';
+        let currentStageFilter = 0; // 当前选中的生命周期阶段
+        let lifecycleViewMode = 'detail'; // 'timeline' or 'detail'
+
+        function init() {
+            const products = Storage.get('products', defaultProducts);
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+            renderProducts(products);
+            renderLifecycle();
+            renderMargins(products);
+            renderSuppliers();
+            renderCustomers();
+            updateStats(products);
+        }
+
+        function renderLifecycle() {
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+
+            // 渲染阶段标签
+            const tabsContainer = document.getElementById('stageTabs');
+            tabsContainer.innerHTML = stages.map((s, i) => `
+                <div class="stage-tab ${i === currentStageFilter ? 'active' : ''}" onclick="filterStage(${i})">
+                    ${s.icon} ${s.title}
+                </div>
+            `).join('');
+
+            // 渲染详细信息
+            renderStageDetail(stages[currentStageFilter]);
+        }
+
+        function filterStage(index) {
+            currentStageFilter = index;
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+            renderLifecycle();
+        }
+
+        function toggleLifecycleView() {
+            lifecycleViewMode = lifecycleViewMode === 'detail' ? 'timeline' : 'detail';
+            renderLifecycle();
+        }
+
+        function renderStageDetail(stage) {
+            const container = document.getElementById('lifecycleDetail');
+
+            // 计算进度
+            const totalFeatures = stage.features.length;
+            const completedFeatures = stage.features.filter(f => f.status === 'completed').length;
+            const progress = Math.round((completedFeatures / totalFeatures) * 100);
+
+            const totalChecklist = stage.checklist.length;
+            const completedChecklist = stage.checklist.filter(c => c.completed).length;
+            const checklistProgress = Math.round((completedChecklist / totalChecklist) * 100);
+
+            container.innerHTML = `
+                <div class="lifecycle-stage-card">
+                    <div class="lifecycle-stage-header">
+                        <div class="lifecycle-stage-icon">${stage.icon}</div>
+                        <div class="lifecycle-stage-info">
+                            <div class="lifecycle-stage-title">${stage.title}</div>
+                            <div class="lifecycle-stage-desc">${stage.description}</div>
+                        </div>
+                        <div class="lifecycle-stage-date">${stage.defaultDate}</div>
+                    </div>
+
+                    <!-- 整体进度 -->
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: 13px; font-weight: 600; color: #374151;">阶段完成度</span>
+                            <span style="font-size: 13px; color: #6b7280;">${progress}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="stage-stats">
+                            <div class="stage-stat">
+                                <div class="stage-stat-value">${completedFeatures}/${totalFeatures}</div>
+                                <div class="stage-stat-label">功能项</div>
+                            </div>
+                            <div class="stage-stat">
+                                <div class="stage-stat-value">${completedChecklist}/${totalChecklist}</div>
+                                <div class="stage-stat-label">检查项</div>
+                            </div>
+                            <div class="stage-stat">
+                                <div class="stage-stat-value">${stage.automation.filter(a => a.enabled).length}</div>
+                                <div class="stage-stat-label">自动化</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 功能清单 -->
+                    <div class="lifecycle-section">
+                        <div class="lifecycle-section-title">📋 功能清单</div>
+                        <div class="feature-list">
+                            ${stage.features.map(f => `
+                                <div class="feature-item">
+                                    <div class="feature-status ${f.status} ${f.required ? 'required' : ''}"></div>
+                                    <span>${f.name}</span>
+                                    <span style="margin-left: auto; font-size: 11px; color: #9ca3af;">${f.type}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 检查清单 -->
+                    <div class="lifecycle-section">
+                        <div class="lifecycle-section-title">✅ 检查清单 (完成度：${checklistProgress}%)</div>
+                        ${stage.checklist.map((c, i) => `
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check_${c.id}" ${c.completed ? 'checked' : ''} onchange="toggleChecklist(${currentStageFilter}, ${i})">
+                                <label for="check_${c.id}">${c.text}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- 自动化任务 -->
+                    <div class="lifecycle-section">
+                        <div class="lifecycle-section-title">⚙️ 自动化任务</div>
+                        ${stage.automation.map((a, i) => `
+                            <div class="automation-item">
+                                <div class="automation-info">
+                                    <span style="font-size: 13px; font-weight: 500; color: #111827;">${a.name}</span>
+                                    <span style="font-size: 11px; color: #6b7280; background: #e5e7eb; padding: 2px 6px; border-radius: 4px;">触发：${translateTrigger(a.trigger)}</span>
+                                </div>
+                                <div class="automation-toggle ${a.enabled ? 'active' : ''}" onclick="toggleAutomation(${currentStageFilter}, ${i})"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- 内容管理 -->
+                    <div class="lifecycle-section">
+                        <div class="lifecycle-section-title">📝 内容管理</div>
+                        <div style="display: grid; gap: 8px;">
+                            ${Object.entries(stage.content).map(([key, value]) => `
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <span style="font-size: 12px; color: #6b7280; min-width: 100px;">${key}:</span>
+                                    <input type="text" class="form-input" value="${value || ''}"
+                                        placeholder="点击输入${key}"
+                                        onchange="updateStageContent(${currentStageFilter}, '${key}', this.value)"
+                                        style="flex: 1; padding: 6px 10px; font-size: 13px;">
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function translateTrigger(trigger) {
+            const triggers = {
+                'stage_start': '阶段开始',
+                'manual': '手动',
+                'design_complete': '设计完成',
+                'daily': '每日',
+                'production_start': '生产开始',
+                'production_complete': '生产完成',
+                'realtime': '实时',
+                'launch_date': '上市日期',
+                'scheduled': '定时',
+                'weekly': '每周'
+            };
+            return triggers[trigger] || trigger;
+        }
+
+        function toggleChecklist(stageIndex, checklistIndex) {
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+            stages[stageIndex].checklist[checklistIndex].completed = !stages[stageIndex].checklist[checklistIndex].completed;
+            Storage.set('lifecycleStages', stages);
+            renderLifecycle();
+        }
+
+        function toggleAutomation(stageIndex, automationIndex) {
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+            stages[stageIndex].automation[automationIndex].enabled = !stages[stageIndex].automation[automationIndex].enabled;
+            Storage.set('lifecycleStages', stages);
+            renderLifecycle();
+
+            // 如果是启用自动化，显示提示
+            if (stages[stageIndex].automation[automationIndex].enabled) {
+                const auto = stages[stageIndex].automation[automationIndex];
+                showNotification(`✅ 已启用：${auto.name}`, `将在${translateTrigger(auto.trigger)}自动执行`);
+            }
+        }
+
+        function updateStageContent(stageIndex, key, value) {
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+            stages[stageIndex].content[key] = value;
+            Storage.set('lifecycleStages', stages);
+        }
+
+        function showNotification(title, message) {
+            // 简单的通知提示
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: white;
+                padding: 16px 20px;
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                max-width: 350px;
+                border-left: 4px solid #10b981;
+            `;
+            notification.innerHTML = `
+                <div style="font-weight: 600; color: #111827; margin-bottom: 4px;">${title}</div>
+                <div style="font-size: 13px; color: #6b7280;">${message}</div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // ========== 自动化任务日志 ==========
+        let automationLog = Storage.get('automationLog', []);
+
+        function showAutomationLog() {
+            document.getElementById('automationLogModal').classList.add('active');
+            renderAutomationLog();
+        }
+
+        function closeAutomationLogModal() {
+            document.getElementById('automationLogModal').classList.remove('active');
+        }
+
+        function renderAutomationLog() {
+            const log = Storage.get('automationLog', []);
+            const container = document.getElementById('automationLogContent');
+
+            if (log.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #9ca3af;">暂无执行记录</div>';
+                return;
+            }
+
+            container.innerHTML = log.slice().reverse().map(entry => `
+                <div style="padding: 12px; border-left: 3px solid ${entry.success ? '#10b981' : '#ef4443'}; background: ${entry.success ? '#f0fdf4' : '#fef2f2'}; border-radius: 8px; margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="font-weight: 600; color: #111827;">${entry.taskName}</span>
+                        <span style="font-size: 11px; color: #6b7280;">${entry.timestamp}</span>
+                    </div>
+                    <div style="font-size: 13px; color: #6b7280;">${entry.message}</div>
+                    <div style="font-size: 11px; color: #9ca3af; margin-top: 4px;">阶段：${entry.stage} | 触发：${entry.trigger}</div>
+                </div>
+            `).join('');
+        }
+
+        function logAutomationExecution(stageName, taskName, trigger, success, message) {
+            const log = Storage.get('automationLog', []);
+            log.push({
+                stage: stageName,
+                taskName: taskName,
+                trigger: trigger,
+                success: success,
+                message: message,
+                timestamp: new Date().toLocaleString('zh-CN')
+            });
+            // 只保留最近 100 条记录
+            if (log.length > 100) log.splice(0, log.length - 100);
+            Storage.set('automationLog', log);
+        }
+
+        // 模拟定时任务执行
+        function simulateAutomationTasks() {
+            const stages = Storage.get('lifecycleStages', lifecycleStages);
+
+            stages.forEach(stage => {
+                stage.automation.forEach(auto => {
+                    if (auto.enabled && (auto.trigger === 'daily' || auto.trigger === 'realtime')) {
+                        // 模拟执行
+                        const success = Math.random() > 0.1; // 90% 成功率
+                        logAutomationExecution(
+                            stage.title,
+                            auto.name,
+                            auto.trigger,
+                            success,
+                            success ? '执行成功' : '执行失败：连接超时'
+                        );
+
+                        if (success) {
+                            showNotification(`✅ 自动执行`, `${auto.name} 已完成`);
+                        }
+                    }
+                });
+            });
+        }
+
+        // 每 30 秒检查一次自动化任务（模拟）
+        setInterval(() => {
+            // 实际应用中应该根据 trigger 类型来判断是否执行
+            // 这里只是演示
+        }, 30000);
+
+        function closeLifecycleManageModal() {
+            document.getElementById('lifecycleManageModal').classList.remove('active');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.industry-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const products = Storage.get('products', defaultProducts);
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filtered);
+        }
+
+        function renderProducts(products) {
+            const container = document.getElementById('productList');
+            if (products.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:40px;color:#999;">暂无产品，点击上方"添加产品"开始添加</div>';
+                return;
+            }
+            container.innerHTML = products.map(p => {
+                const margin = p.price && p.cost ? Math.round((p.price - p.cost) / p.price * 100) : 0;
+                const permissions = p.permissions || [];
+                const workContent = p.workContent || '';
+                const contentPreview = workContent ? (workContent.length > 80 ? workContent.substring(0, 80) + '...' : workContent) : '暂无详细说明';
+                return `
+                    <div class="product-card" onclick="editProduct(${p.id})">
+                        <button class="edit-btn" title="编辑产品">✏️</button>
+                        <div class="product-header">
+                            <div class="product-icon ${p.category}">${categoryIcons[p.category]}</div>
+                            <div class="product-info">
+                                <div class="product-name">${p.name}</div>
+                                <div class="product-category">${categoryNames[p.category]}</div>
+                            </div>
+                        </div>
+                        <div class="product-desc">${p.desc || '暂无描述'}</div>
+                        ${workContent ? `<div class="content-preview">${contentPreview}</div>` : ''}
+                        <div class="permission-row">
+                            ${(permissions || []).slice(0, 3).map(perm => `<span class="permission-badge">${perm}</span>`).join('')}
+                            ${permissions.length > 3 ? `<span class="permission-badge">+${permissions.length - 3}</span>` : ''}
+                        </div>
+                        <div class="product-tags" style="margin-top:12px;">
+                            ${(p.tags || []).map(t => `<span class="product-tag">${t}</span>`).join('')}
+                        </div>
+                        <div class="product-footer" style="margin-top:12px;">
+                            <div class="product-price">¥${p.price}</div>
+                            <div class="product-stock">库存：${p.stock} | 利润率：${margin}%</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLifecycle() {
+            document.getElementById('lifecycleTimeline').innerHTML = lifecycleEvents.map((e, i) => `
+                <div class="lifecycle-item">
+                    <div class="lifecycle-title">${e.title}</div>
+                    <div class="lifecycle-date">${e.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderMargins(products) {
+            const margins = products.map(p => ({
+                name: p.name,
+                value: p.price && p.cost ? Math.round((p.price - p.cost) / p.price * 100) : 0
+            })).sort((a, b) => b.value - a.value).slice(0, 5);
+
+            document.getElementById('marginList').innerHTML = margins.map(m => `
+                <div class="margin-item">
+                    <div class="margin-header">
+                        <span class="margin-name">${m.name}</span>
+                        <span class="margin-value">${m.value}%</span>
+                    </div>
+                    <div class="margin-bar"><div class="margin-fill" style="width: ${m.value}%"></div></div>
+                </div>
+            `).join('');
+        }
+
+        function renderSuppliers() {
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            document.getElementById('supplierList').innerHTML = suppliers.map(s => `
+                <div class="supplier-item">
+                    <div class="supplier-name">${s.name}</div>
+                    <div class="supplier-desc">${s.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderCustomers() {
+            const customers = Storage.get('customers', defaultCustomers);
+            document.getElementById('customerList').innerHTML = customers.map(c => `
+                <div class="supplier-item">
+                    <div class="supplier-name">${c}</div>
+                    <div class="supplier-desc">销售渠道</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats(products) {
+            const avgMargin = products.length > 0
+                ? Math.round(products.reduce((sum, p) => sum + ((p.price && p.cost) ? (p.price - p.cost) / p.price * 100 : 0), 0) / products.length)
+                : 0;
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+
+            document.getElementById('productCount').textContent = products.length;
+            document.getElementById('avgMargin').textContent = avgMargin + '%';
+            document.getElementById('supplierCount').textContent = suppliers.length;
+            document.getElementById('turnoverRate').textContent = Math.floor(Math.random() * 15) + 20;
+        }
+
+        function showAddModal() {
+            document.getElementById('addModal').classList.add('active');
+            renderSupplierCheckboxes();
+            renderCustomerCheckboxes();
+        }
+
+        function closeModal() {
+            document.getElementById('addModal').classList.remove('active');
+            document.getElementById('addForm').reset();
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+            document.getElementById('editForm').reset();
+        }
+
+        function renderSupplierCheckboxes(selectedSuppliers = []) {
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            const container = document.getElementById('supplierCheckboxes');
+            container.innerHTML = suppliers.map(s => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="supplier_${s.id}" value="${s.name}" ${selectedSuppliers.includes(s.name) ? 'checked' : ''}>
+                    <label for="supplier_${s.id}">${s.name}</label>
+                </div>
+            `).join('');
+        }
+
+        function renderCustomerCheckboxes(selectedCustomers = []) {
+            const customers = Storage.get('customers', defaultCustomers);
+            const container = document.getElementById('customerCheckboxes');
+            container.innerHTML = customers.map(c => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="customer_${c.replace(/\s/g, '_')}" value="${c}" ${selectedCustomers.includes(c) ? 'checked' : ''}>
+                    <label for="customer_${c.replace(/\s/g, '_')}">${c}</label>
+                </div>
+            `).join('');
+        }
+
+        function renderEditSupplierCheckboxes(selectedSuppliers = []) {
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            const container = document.getElementById('editSupplierCheckboxes');
+            container.innerHTML = suppliers.map(s => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="edit_supplier_${s.id}" value="${s.name}" ${selectedSuppliers.includes(s.name) ? 'checked' : ''}>
+                    <label for="edit_supplier_${s.id}">${s.name}</label>
+                </div>
+            `).join('');
+        }
+
+        function renderEditCustomerCheckboxes(selectedCustomers = []) {
+            const customers = Storage.get('customers', defaultCustomers);
+            const container = document.getElementById('editCustomerCheckboxes');
+            container.innerHTML = customers.map(c => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="edit_customer_${c.replace(/\s/g, '_')}" value="${c}" ${selectedCustomers.includes(c) ? 'checked' : ''}>
+                    <label for="edit_customer_${c.replace(/\s/g, '_')}">${c}</label>
+                </div>
+            `).join('');
+        }
+
+        function getSelectedValues(containerId) {
+            const container = document.getElementById(containerId);
+            const checkboxes = container.querySelectorAll('input[type="checkbox"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function setPermissionCheckbox(prefix, permissions, permName) {
+            const checkbox = document.getElementById(prefix + '_' + permName.replace(/[查看编辑]/g, '').replace(/产品管理/, 'product').replace(/订单管理/, 'order').replace(/营收管理/, 'revenue').replace(/运营看板/, 'operations'));
+            if (checkbox) {
+                checkbox.checked = permissions.includes(permName);
+            }
+        }
+
+        function getPermissionValues(prefix) {
+            const permissions = [];
+            const allPerms = ['查看产品管理', '编辑产品管理', '查看订单管理', '编辑订单管理', '查看营收管理', '编辑营收管理', '查看运营看板', '编辑运营看板'];
+            allPerms.forEach(perm => {
+                const checkbox = document.getElementById(prefix + '_' + perm.replace(/[查看编辑]/g, '').replace(/产品管理/, 'product').replace(/订单管理/, 'order').replace(/营收管理/, 'revenue').replace(/运营看板/, 'operations'));
+                if (checkbox && checkbox.checked) {
+                    permissions.push(perm);
+                }
+            });
+            return permissions;
+        }
+
+        function editProduct(productId) {
+            const products = Storage.get('products', defaultProducts);
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('editProductId').value = product.id;
+            document.getElementById('editProductName').value = product.name;
+            document.getElementById('editProductCategory').value = product.category;
+            document.getElementById('editProductPrice').value = product.price || 0;
+            document.getElementById('editProductCost').value = product.cost || 0;
+            document.getElementById('editProductStock').value = product.stock || 0;
+            document.getElementById('editProductDesc').value = product.desc || '';
+            document.getElementById('editProductWorkContent').value = product.workContent || '';
+
+            renderEditSupplierCheckboxes(product.suppliers || []);
+            renderEditCustomerCheckboxes(product.customers || []);
+
+            // 设置权限复选框
+            const permissions = product.permissions || [];
+            document.getElementById('edit_perm_view_product').checked = permissions.includes('查看产品管理');
+            document.getElementById('edit_perm_edit_product').checked = permissions.includes('编辑产品管理');
+            document.getElementById('edit_perm_view_order').checked = permissions.includes('查看订单管理');
+            document.getElementById('edit_perm_edit_order').checked = permissions.includes('编辑订单管理');
+            document.getElementById('edit_perm_view_revenue').checked = permissions.includes('查看营收管理');
+            document.getElementById('edit_perm_edit_revenue').checked = permissions.includes('编辑营收管理');
+            document.getElementById('edit_perm_view_operations').checked = permissions.includes('查看运营看板');
+            document.getElementById('edit_perm_edit_operations').checked = permissions.includes('编辑运营看板');
+
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            const products = Storage.get('products', defaultProducts);
+            const productId = parseInt(document.getElementById('editProductId').value);
+            const index = products.findIndex(p => p.id === productId);
+            if (index === -1) return;
+
+            products[index] = {
+                ...products[index],
+                name: document.getElementById('editProductName').value,
+                category: document.getElementById('editProductCategory').value,
+                price: parseFloat(document.getElementById('editProductPrice').value) || 0,
+                cost: parseFloat(document.getElementById('editProductCost').value) || 0,
+                stock: parseInt(document.getElementById('editProductStock').value) || 0,
+                desc: document.getElementById('editProductDesc').value,
+                workContent: document.getElementById('editProductWorkContent').value,
+                suppliers: getSelectedValues('editSupplierCheckboxes'),
+                customers: getSelectedValues('editCustomerCheckboxes'),
+                permissions: getPermissionValues('edit_perm')
+            };
+
+            Storage.set('products', products);
+            renderProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+            updateStats(products);
+            renderMargins(products);
+            closeEditModal();
+        }
+
+        function addProduct(event) {
+            event.preventDefault();
+            const products = Storage.get('products', defaultProducts);
+            const newProduct = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseFloat(document.getElementById('productPrice').value) || 0,
+                cost: parseFloat(document.getElementById('productCost').value) || 0,
+                stock: parseInt(document.getElementById('productStock').value) || 0,
+                desc: document.getElementById('productDesc').value,
+                workContent: document.getElementById('productWorkContent').value,
+                suppliers: getSelectedValues('supplierCheckboxes'),
+                customers: getSelectedValues('customerCheckboxes'),
+                permissions: getPermissionValues('perm'),
+                tags: ['新品']
+            };
+            products.push(newProduct);
+            Storage.set('products', products);
+            renderProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+            updateStats(products);
+            renderMargins(products);
+            closeModal();
+        }
+
+        // ========== 供应商管理功能 ==========
+        function showSupplierManageModal() {
+            document.getElementById('supplierManageModal').classList.add('active');
+            renderSupplierManageList();
+        }
+
+        function closeSupplierManageModal() {
+            document.getElementById('supplierManageModal').classList.remove('active');
+            hideAddSupplierForm();
+        }
+
+        function showAddSupplierForm() {
+            document.getElementById('addSupplierFormContainer').style.display = 'block';
+        }
+
+        function hideAddSupplierForm() {
+            document.getElementById('addSupplierFormContainer').style.display = 'none';
+            document.getElementById('newSupplierName').value = '';
+            document.getElementById('newSupplierDesc').value = '';
+        }
+
+        function renderSupplierManageList() {
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            const container = document.getElementById('supplierManageList');
+            container.innerHTML = suppliers.map((s, index) => `
+                <div class="supplier-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px;">
+                    <div style="flex: 1;">
+                        <div class="supplier-name" style="margin-bottom: 4px;">${s.name}</div>
+                        <div class="supplier-desc">${s.desc}</div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="editSupplier(${index})" style="padding: 6px 12px; font-size: 12px;">✏️ 编辑</button>
+                        <button class="btn btn-secondary" onclick="deleteSupplier(${index})" style="padding: 6px 12px; font-size: 12px; background: #fee2e2; color: #dc2626; border-color: #fecaca;">🗑️ 删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addSupplier(event) {
+            event.preventDefault();
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            const newSupplier = {
+                id: Date.now(),
+                name: document.getElementById('newSupplierName').value,
+                desc: document.getElementById('newSupplierDesc').value,
+                permissions: []
+            };
+            if (document.getElementById('supplier_perm_view').checked) {
+                newSupplier.permissions.push('查看供应商');
+            }
+            if (document.getElementById('supplier_perm_edit').checked) {
+                newSupplier.permissions.push('编辑供应商');
+            }
+            suppliers.push(newSupplier);
+            Storage.set('suppliers', suppliers);
+            renderSupplierManageList();
+            renderSuppliers();
+            updateStats(Storage.get('products', defaultProducts));
+            hideAddSupplierForm();
+        }
+
+        function editSupplier(index) {
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            const supplier = suppliers[index];
+            const newName = prompt('编辑供应商名称:', supplier.name);
+            if (newName === null) return;
+            const newDesc = prompt('编辑描述:', supplier.desc);
+            if (newDesc === null) return;
+
+            suppliers[index] = {
+                ...supplier,
+                name: newName.trim() || supplier.name,
+                desc: newDesc.trim() || supplier.desc
+            };
+            Storage.set('suppliers', suppliers);
+            renderSupplierManageList();
+            renderSuppliers();
+        }
+
+        function deleteSupplier(index) {
+            if (!confirm('确定要删除这个供应商吗？删除后可能会影响已关联的产品。')) return;
+            const suppliers = Storage.get('suppliers', defaultSuppliers);
+            suppliers.splice(index, 1);
+            Storage.set('suppliers', suppliers);
+            renderSupplierManageList();
+            renderSuppliers();
+            updateStats(Storage.get('products', defaultProducts));
+        }
+
+        // ========== 客户管理功能 ==========
+        function showCustomerManageModal() {
+            document.getElementById('customerManageModal').classList.add('active');
+            renderCustomerManageList();
+        }
+
+        function closeCustomerManageModal() {
+            document.getElementById('customerManageModal').classList.remove('active');
+            hideAddCustomerForm();
+        }
+
+        function showAddCustomerForm() {
+            document.getElementById('addCustomerFormContainer').style.display = 'block';
+        }
+
+        function hideAddCustomerForm() {
+            document.getElementById('addCustomerFormContainer').style.display = 'none';
+            document.getElementById('newCustomerName').value = '';
+        }
+
+        function renderCustomerManageList() {
+            const customers = Storage.get('customers', defaultCustomers);
+            const container = document.getElementById('customerManageList');
+            container.innerHTML = customers.map((c, index) => `
+                <div class="supplier-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px;">
+                    <div style="flex: 1;">
+                        <div class="supplier-name" style="margin-bottom: 4px;">${c}</div>
+                        <div class="supplier-desc">销售渠道</div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="editCustomer(${index})" style="padding: 6px 12px; font-size: 12px;">✏️ 编辑</button>
+                        <button class="btn btn-secondary" onclick="deleteCustomer(${index})" style="padding: 6px 12px; font-size: 12px; background: #fee2e2; color: #dc2626; border-color: #fecaca;">🗑️ 删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addCustomer(event) {
+            event.preventDefault();
+            const customers = Storage.get('customers', defaultCustomers);
+            const newCustomer = document.getElementById('newCustomerName').value.trim();
+            if (newCustomer && !customers.includes(newCustomer)) {
+                customers.push(newCustomer);
+                Storage.set('customers', customers);
+                renderCustomerManageList();
+                renderCustomers();
+            }
+            hideAddCustomerForm();
+        }
+
+        function editCustomer(index) {
+            const customers = Storage.get('customers', defaultCustomers);
+            const customer = customers[index];
+            const newName = prompt('编辑客户/渠道名称:', customer);
+            if (newName === null) return;
+
+            customers[index] = newName.trim() || customer;
+            Storage.set('customers', customers);
+            renderCustomerManageList();
+            renderCustomers();
+        }
+
+        function deleteCustomer(index) {
+            if (!confirm('确定要删除这个客户/渠道吗？删除后可能会影响已关联的产品。')) return;
+            const customers = Storage.get('customers', defaultCustomers);
+            customers.splice(index, 1);
+            Storage.set('customers', customers);
+            renderCustomerManageList();
+            renderCustomers();
+        }
+
+        init();
+    </script>
+</body>
+</html>

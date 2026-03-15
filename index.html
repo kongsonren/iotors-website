@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== SEO Meta Tags ===== -->
+    <title>IOTOR 宜欧特 - 智能照明与灯控方案专家 | RGBCW 氛围灯带厂家</title>
+    <meta name="description" content="IOTOR 宜欧特专注智能照明领域，提供 RGBCW 全彩灯带、音乐同步氛围灯、智能音箱灯等产品。支持 APP 控制、语音控制、音乐律动，为品牌方提供一站式定制服务。服务热线：0760-89832098">
+    <meta name="keywords" content="IOTOR, 宜欧特，智能照明，RGBCW 灯带，氛围灯，音乐同步灯，智能灯带厂家，LED 灯条，智能家居照明，智能音箱灯，无线充电氛围灯">
+    <meta name="author" content="IOTOR 宜欧特">
+    <link rel="canonical" href="https://www.iotors.com/">
+
+    <!-- ===== Open Graph / 社交媒体分享 ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.iotors.com/">
+    <meta property="og:title" content="IOTOR 宜欧特 - 智能照明与灯控方案专家">
+    <meta property="og:description" content="专注氛围照明、3C 数码、宠物智能设备三大类目，提供从产品设计、软件开发到供应链整合的一站式服务">
+    <meta property="og:image" content="https://www.iotors.com/images/og-image.jpg">
+
+    <!-- ===== Twitter Card ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IOTOR 宜欧特 - 智能照明与灯控方案专家">
+    <meta name="twitter:description" content="专注氛围照明、3C 数码、宠物智能设备三大类目，提供一站式智能产品定制服务">
+    <meta name="twitter:image" content="https://www.iotors.com/images/twitter-card.jpg">
+
+    <!-- ===== 百度专用 ===== -->
+    <meta name="baidu-site-verification" content="待申请验证码">
+    <meta name="baidu-generate-verify" content="true">
+
+    <!-- ===== 谷歌专用 ===== -->
+    <meta name="google-site-verification" content="待申请验证码">
+
+    <!-- ===== Schema 结构化数据 ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IOTOR 宜欧特",
+      "alternateName": "中山市宜欧特电器有限公司",
+      "url": "https://www.iotors.com",
+      "logo": "https://www.iotors.com/images/logo.png",
+      "description": "专注智能照明与灯控解决方案，提供 RGBCW 全彩灯带、音乐同步氛围灯等产品",
+      "foundingDate": "2024",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "古镇镇庆丰 LED 商贸广场三期 B 栋 B-011 号",
+        "addressLocality": "中山市",
+        "addressRegion": "广东省",
+        "postalCode": "528421",
+        "addressCountry": "CN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+86-0760-89832098",
+        "contactType": "Customer Service",
+        "availableLanguage": ["Chinese", "English"]
+      },
+      "sameAs": [
+        "https://weibo.com/iotors",
+        "https://mp.weixin.qq.com/iotors"
+      ]
+    }
+    </script>
+
+    <!-- ===== FAQ Schema ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "IOTOR 宜欧特是做什么的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IOTOR 宜欧特专注智能照明领域，提供 RGBCW 全彩灯带、音乐同步氛围灯、智能音箱灯等产品，支持 APP 控制、语音控制、音乐律动，为品牌方提供一站式定制服务。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "产品支持哪些控制方式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "我们的产品支持 APP 控制、语音控制 (Alexa/Google Home/小爱同学等)、定时开关、音乐律动等多种控制方式。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "是否提供定制方案服务？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的，我们提供产品外观定制、控制协议开发、系统集成支持等定制化服务，助力品牌快速落地。"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #f0f4ff;
+            color: #667eea;
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Hero 轮播区域 */
+        .hero {
+            position: relative;
+            height: 680px;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero-slider {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+
+        .slide-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-content .subtitle {
+            font-size: 24px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .slide-content .description {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* 轮播控制按钮 */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev {
+            left: 30px;
+        }
+
+        .slider-btn.next {
+            right: 30px;
+        }
+
+        /* 轮播指示器 */
+        .slider-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-light {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* 核心价值 */
+        .value-section {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.15);
+        }
+
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* 数据指标 */
+        .metrics-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d3561 100%);
+            padding: 80px 40px;
+            color: white;
+        }
+
+        .metrics-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* 业务模块 */
+        .business-section {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .business-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(102,126,234,0.15);
+        }
+
+        .business-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .business-content {
+            padding: 30px;
+        }
+
+        .business-card h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .business-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .business-features {
+            list-style: none;
+        }
+
+        .business-features li {
+            padding: 8px 0;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .business-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        /* CTA 区域 */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .value-grid, .metrics-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero-subtitle { font-size: 18px; }
+            .nav-links { display: none; }
+            .value-grid, .metrics-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">IOTOR 宜欧特</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="products-public.html">产品与解决方案</a></li>
+                <li><a href="automation.html">智能方案</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li><a href="login.html">内部登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero 轮播区域 -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1: 创意字母灯 -->
+            <div class="slide active">
+                <img src="images/hero-banner-1.jpg" alt="IOTOR 宜欧特智能 LED 字母灯 - 创造你的生活，支持 APP 控制和音乐律动">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>智能产品 · 全域布局</h1>
+                    <p class="subtitle">氛围照明 · 3C 数码 · 宠物智能设备</p>
+                    <p class="description">
+                        IOTOR 宜欧特聚焦三大核心类目，提供从产品设计、软件开发到供应链整合的一站式服务。<br>
+                        主营 RGBCW 智能灯带、音乐同步氛围灯、智能音箱灯、无线充电氛围灯、智能宠物喂食器等产品。<br>
+                        助力品牌方、渠道商与创业团队快速落地智能化产品。
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="products-public.html" class="btn btn-light">探索解决方案</a>
+                        <a href="contact.html" class="btn btn-outline">预约演示</a>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+
+            <!-- Slide 2: 音乐同步 -->
+            <div class="slide">
+                <img src="images/hero-banner-2.jpg" alt="IOTOR 音乐同步氛围灯 - 1600 万色 RGB 幻彩，支持 Alexa 和 Google Home 语音控制">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>音乐同步 · 律动光影</h1>
+                    <p class="subtitle">1600 万色 · 213+ 场景模式 · APP 控制</p>
+                    <p class="description">
+                        IOTOR RGBCW 智能灯带支持音乐节奏同步，智能感应环境音，灯光随音乐律动。<br>
+                        营造沉浸式娱乐体验，让光影与音乐完美融合。适用于电竞房、直播间、家居氛围营造。<br>
+                        兼容 Alexa、Google Home、小爱同学等主流智能语音平台。
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="products-public.html" class="btn btn-light">查看产品</a>
+                        <a href="contact.html" class="btn btn-outline">了解更多</a>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+
+            <!-- Slide 3: 智能拼接 -->
+            <div class="slide">
+                <img src="images/hero-banner-3.jpg" alt="IOTOR 智能拼接字母灯 - 支持 APP 和遥控器双控，冷暖光无级调节">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>智能拼接 · 自由创造</h1>
+                    <p class="subtitle">动态模式 · 纯色模式 · 双控操作</p>
+                    <p class="description">
+                        IOTOR 智能拼接字母灯支持字母数字自由拼接，APP 与遥控器双重控制。<br>
+                        暖白到冷白光无级调节，色温范围 2700K-6500K，打造个性化智能生活空间。<br>
+                        适用于卧室装饰、客厅氛围、商业展示等多种场景。
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="products-public.html" class="btn btn-light">探索解决方案</a>
+                        <a href="contact.html" class="btn btn-outline">预约演示</a>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- 轮播指示器 -->
+        <div class="slider-indicators">
+            <span class="indicator active" onclick="goToSlide(0)"></span>
+            <span class="indicator" onclick="goToSlide(1)"></span>
+            <span class="indicator" onclick="goToSlide(2)"></span>
+        </div>
+    </section>
+
+    <script>
+        // 轮播图脚本
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let autoPlayInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (indicators[i]) indicators[i].classList.remove('active');
+            });
+
+            if (slides[index]) {
+                slides[index].classList.add('active');
+                if (indicators[index]) indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+        }
+
+        function changeSlide(direction) {
+            let newIndex = currentSlide + direction;
+            if (newIndex >= slides.length) newIndex = 0;
+            if (newIndex < 0) newIndex = slides.length - 1;
+            showSlide(newIndex);
+            resetAutoPlay();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetAutoPlay();
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000); // 5 秒自动切换
+        }
+
+        // 初始化自动播放
+        document.addEventListener('DOMContentLoaded', function() {
+            resetAutoPlay();
+        });
+    </script>
+
+    <!-- 核心价值 -->
+    <section class="value-section">
+        <h2 class="section-title">为什么选择 IOTOR 宜欧特</h2>
+        <p class="section-subtitle">专注于氛围照明、3C 数码、宠物智能设备三大类目，提供智能照明整体解决方案</p>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>三大产品类目</h3>
+                <p>聚焦氛围照明、3C 数码消费、宠物智能设备，提供全品类智能产品。<br>主营产品包括 RGBCW 智能灯带、音乐同步氛围灯、智能音箱灯、无线充电氛围灯、智能宠物喂食器等，满足多元化市场需求。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔧</div>
+                <h3>一站式定制服务</h3>
+                <p>从产品设计、软件开发到供应链整合，提供全流程定制服务。<br>支持产品外观定制、APP/小程序开发、智能语音平台对接 (Alexa/Google Home/小爱同学)，助力品牌快速落地。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>全案赋能支持</h3>
+                <p>为品牌方、渠道商、创业团队提供产品培训、营销支持、技术指导，全程陪伴成长。<br>位于"中国灯饰之都"中山古镇，依托完善产业链集群优势，提供高性价比智能照明产品。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据指标 -->
+    <section class="metrics-section">
+        <div class="metrics-container">
+            <div class="metric-item">
+                <div class="metric-number">50+</div>
+                <div class="metric-label">产品 SKU</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-number">1000+</div>
+                <div class="metric-label">合作客户</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-number">99%</div>
+                <div class="metric-label">产品合格率</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-number">24/7</div>
+                <div class="metric-label">技术支持</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品与解决方案 -->
+    <section class="business-section">
+        <h2 class="section-title">智能照明产品与解决方案</h2>
+        <p class="section-subtitle">聚焦三大核心类目，提供智能化产品与全案服务 | 支持 OEM/ODM 定制</p>
+        <div class="business-grid">
+            <div class="business-card">
+                <div class="business-image">💡</div>
+                <div class="business-content">
+                    <h3>氛围照明类 | RGBCW 智能灯带厂家</h3>
+                    <p>专注于 RGBCW 智能照明产品，提供 1600 万色氛围营造解决方案，适用于家居、商业、娱乐场景。支持音乐律动、APP 远程控制、语音控制。</p>
+                    <ul class="business-features">
+                        <li>RGB 幻彩灯带/灯条 (5 米套装/定制长度)</li>
+                        <li>RGBCW 智能球泡/面板灯 (2700K-6500K 色温)</li>
+                        <li>音乐同步氛围灯 (高灵敏度拾音器)</li>
+                        <li>冷暖双色温调光 (无级调节)</li>
+                    </ul>
+                    <a href="products-public.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">查看氛围照明产品 →</a>
+                </div>
+            </div>
+            <div class="business-card">
+                <div class="business-image">🏠</div>
+                <div class="business-content">
+                    <h3>3C 数码消费类 | 智能音箱灯定制</h3>
+                    <p>智能家居数码产品，融合照明与数码科技，打造便捷的智能生活方式。支持蓝牙音频、无线充电、RGB 灯光联动。</p>
+                    <ul class="business-features">
+                        <li>智能音箱灯/闹钟灯 (蓝牙 5.0 音频)</li>
+                        <li>无线充电氛围灯 (15W 快充)</li>
+                        <li>桌面拾音灯/节奏灯 (电竞房必备)</li>
+                        <li>创意 LED 装饰灯 (个性化定制)</li>
+                    </ul>
+                    <a href="products-public.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">查看 3C 数码产品 →</a>
+                </div>
+            </div>
+            <div class="business-card">
+                <div class="business-image">🐾</div>
+                <div class="business-content">
+                    <h3>宠物智能设备类 | 智能喂食器厂家</h3>
+                    <p>为宠物打造的智能用品，结合照明与智能硬件，关爱宠物健康成长。支持 APP 远程控制、摄像头监控、定时定量喂食。</p>
+                    <ul class="business-features">
+                        <li>宠物智能喂食器 (4L 大容量/双电源)</li>
+                        <li>宠物陪伴机器人 (视频通话/激光逗宠)</li>
+                        <li>宠物窝智能温控 (恒温保护)</li>
+                        <li>宠物活动监测设备 (健康数据分析)</li>
+                    </ul>
+                    <a href="products-public.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">查看宠物智能产品 →</a>
+                </div>
+            </div>
+            <div class="business-card">
+                <div class="business-image">🔧</div>
+                <div class="business-content">
+                    <h3>定制方案服务 | OEM/ODM 支持</h3>
+                    <p>提供从产品设计、软件开发到系统集成的一站式定制服务，助力品牌快速落地。10 年 + 行业经验，服务 1000+ 客户。</p>
+                    <ul class="business-features">
+                        <li>产品外观/结构定制 (ID/MD 设计)</li>
+                        <li>APP/小程序开发 (iOS/Android/微信)</li>
+                        <li>智能语音平台对接 (Alexa/Google/小爱)</li>
+                        <li>供应链与生产支持 (快速打样/批量生产)</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="margin-top: 15px; display: inline-block;">联系定制方案 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增：SEO 关键词区域 (隐藏但可被搜索引擎抓取) -->
+    <section style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
+        <div>
+            <h2>IOTOR 宜欧特核心产品</h2>
+            <p>RGBCW 智能灯带、音乐同步氛围灯、智能 LED 灯条、RGB 幻彩灯带、智能音箱灯、无线充电氛围灯、桌面拾音灯、宠物智能喂食器、宠物陪伴机器人、智能照明解决方案、氛围灯厂家、LED 灯带定制、智能灯带批发、音乐律动灯、APP 控制灯带、语音控制照明、Alexa 智能灯、Google Home 灯带、小爱同学照明、米家生态链产品、涂鸦智能方案、智能家居照明系统、电竞房氛围灯、直播间背景灯、家居装饰灯带、商业照明方案、酒店氛围照明、KTV 灯光效果、酒吧装饰灯带、餐厅智能照明</p>
+        </div>
+    </section>
+
+    <!-- CTA 区域 -->
+    <section class="cta-section">
+        <h2>开启智能化产品合作</h2>
+        <p>无论您是品牌方、渠道商还是创业团队，我们都能为您提供专业的产品与全案服务</p>
+        <a href="contact.html" class="btn btn-light">立即咨询</a>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>IOTOR 宜欧特</h3>
+                <p>专注于氛围照明、3C 数码、宠物智能设备三大类目<br>提供从产品设计、软件开发到供应链整合的一站式服务</p>
+                <p style="margin-top: 15px; font-size: 14px;">
+                    📍 中山总部：广东省中山市古镇镇庆丰 LED 商贸广场三期 B 栋 B-011 号<br>
+                    📞 电话：0760-89832098<br>
+                    📧 邮箱：info@iotors.com
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>产品中心</h4>
+                <ul>
+                    <li><a href="products-public.html">RGBCW 智能灯带</a></li>
+                    <li><a href="products-public.html">音乐同步氛围灯</a></li>
+                    <li><a href="products-public.html">智能音箱灯</a></li>
+                    <li><a href="products-public.html">无线充电氛围灯</a></li>
+                    <li><a href="products-public.html">宠物智能喂食器</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>解决方案</h4>
+                <ul>
+                    <li><a href="products-public.html">氛围照明方案</a></li>
+                    <li><a href="products-public.html">3C 数码方案</a></li>
+                    <li><a href="products-public.html">宠物智能方案</a></li>
+                    <li><a href="automation.html">自动化系统</a></li>
+                    <li><a href="contact.html">OEM/ODM 定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>关于 IOTOR</h4>
+                <ul>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html">发展历程</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="login.html">内部管理入口</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 IOTOR 宜欧特。All rights reserved. | 粤 ICP 备 XXXXXXXX 号</p>
+            <p style="margin-top: 10px; font-size: 12px; opacity: 0.6;">
+                关键词：智能照明、RGBCW 灯带、氛围灯厂家、音乐同步灯、智能音箱灯、无线充电台灯、宠物喂食器、LED 灯条定制
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
